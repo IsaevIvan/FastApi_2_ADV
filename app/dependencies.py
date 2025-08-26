@@ -47,7 +47,7 @@ def check_user_permission(target_user_id: int, current_user, db: Session):
 
 
 # Зависимость для проверки admin прав
-async def get_admin_user(current_user: User = Depends(get_current_active_user)):
+async def get_admin_user(current_user=Depends(get_current_active_user)):
     if current_user.group != UserGroup.ADMIN:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

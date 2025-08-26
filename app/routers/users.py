@@ -46,7 +46,7 @@ def get_user(
 def update_user(
         user_id: int,
         user_data: UserUpdate,
-        current_user: User = Depends(get_current_active_user),
+        current_user=Depends(get_current_active_user),
         db: Session = Depends(get_db)
 ):
     target_user = check_user_permission(user_id, current_user, db)
@@ -81,7 +81,7 @@ def update_user(
 @router.delete("/{user_id}", status_code=204)
 def delete_user(
         user_id: int,
-        current_user: User = Depends(get_current_active_user),
+        current_user=Depends(get_current_active_user),
         db: Session = Depends(get_db)
 ):
     target_user = check_user_permission(user_id, current_user, db)

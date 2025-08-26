@@ -8,7 +8,7 @@ from app.database import get_db, User
 from app.models import TokenData
 
 # Секретный ключ для JWT
-SECRET_KEY = "your-secret-key-here"  # В production используйте env переменную
+SECRET_KEY = "your-secret-key-here-change-in-production"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_HOURS = 48
 
@@ -56,7 +56,7 @@ async def get_current_user(
     return user
 
 
-async def get_current_active_user(current_user: User = Depends(get_current_user)):
+async def get_current_active_user(current_user=Depends(get_current_user)):
     if not current_user.is_active:
         raise HTTPException(status_code=400, detail="Inactive user")
     return current_user

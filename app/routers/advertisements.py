@@ -13,7 +13,7 @@ router = APIRouter(prefix="/advertisement", tags=["advertisements"])
 @router.post("/", response_model=AdvertisementResponse, status_code=201)
 def create_advertisement(
         advertisement: AdvertisementCreate,
-        current_user: User = Depends(get_current_active_user),
+        current_user=Depends(get_current_active_user),
         db: Session = Depends(get_db)
 ):
     db_advertisement = Advertisement(
@@ -38,7 +38,7 @@ def get_advertisement(advertisement_id: int, db: Session = Depends(get_db)):
 def update_advertisement(
         advertisement_id: int,
         advertisement_data: AdvertisementUpdate,
-        current_user: User = Depends(get_current_active_user),
+        current_user=Depends(get_current_active_user),
         db: Session = Depends(get_db)
 ):
     advertisement = check_advertisement_permission(advertisement_id, current_user, db)
@@ -55,7 +55,7 @@ def update_advertisement(
 @router.delete("/{advertisement_id}", status_code=204)
 def delete_advertisement(
         advertisement_id: int,
-        current_user: User = Depends(get_current_active_user),
+        current_user=Depends(get_current_active_user),
         db: Session = Depends(get_db)
 ):
     advertisement = check_advertisement_permission(advertisement_id, current_user, db)
